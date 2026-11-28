@@ -1,5 +1,6 @@
 #pragma once
 
+#include <iosfwd>
 #include <string>
 
 namespace oficina {
@@ -33,5 +34,9 @@ private:
     std::string placa_;
     int ano_;
 };
+
+// Operador de saida (R12): funcao livre, porque o operando da esquerda e o
+// ostream, que nao e uma classe nossa. Imprime a ficha do veiculo.
+std::ostream& operator<<(std::ostream& os, const Veiculo& v);
 
 }  // namespace oficina

@@ -17,11 +17,15 @@ add_library(oficina STATIC
     src/veiculo.cpp
     src/motor.cpp
     src/carro.cpp
-    src/moto.cpp)
+    src/moto.cpp
+    src/caminhao.cpp
+    src/patio.cpp)
 
 target_include_directories(oficina PUBLIC include)
 
 # O portao incide sobre a biblioteca das classes.
 target_compile_options(oficina PRIVATE ${PORTAO_DE_AVISOS})
 
-# Proximo commit: add_executable(demo src/main.cpp) ligado na biblioteca.
+# A demonstracao: executavel que liga na biblioteca. Quem imprime e o main.
+add_executable(demo src/main.cpp)
+target_link_libraries(demo PRIVATE oficina)

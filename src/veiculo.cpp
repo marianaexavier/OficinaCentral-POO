@@ -1,6 +1,7 @@
 #include "oficina/veiculo.hpp"
 
 #include <iomanip>
+#include <ostream>
 #include <sstream>
 #include <utility>
 
@@ -21,6 +22,10 @@ std::string Veiculo::ficha() const {
        << " | revisao R$ " << std::fixed << std::setprecision(2)
        << custoRevisao();
     return os.str();
+}
+
+std::ostream& operator<<(std::ostream& os, const Veiculo& v) {
+    return os << v.ficha();
 }
 
 }  // namespace oficina
