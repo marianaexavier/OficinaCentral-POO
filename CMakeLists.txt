@@ -14,7 +14,10 @@ set(PORTAO_DE_AVISOS
 
 # As classes ficam numa biblioteca. Nenhuma delas conhece std::cout (R3).
 add_library(oficina STATIC
-    src/veiculo.cpp)
+    src/veiculo.cpp
+    src/motor.cpp
+    src/carro.cpp
+    src/moto.cpp)
 
 target_include_directories(oficina PUBLIC include)
 
