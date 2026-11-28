@@ -12,6 +12,13 @@ set(PORTAO_DE_AVISOS
     -Wconversion -Wsign-conversion -Wnon-virtual-dtor -Wdouble-promotion
     -Wformat=2 -Werror)
 
-# Proximos commits:
-#   add_library(oficina STATIC ...)   -> as classes (sem std::cout)
-#   add_executable(demo src/main.cpp) -> a demonstracao, ligada na biblioteca
+# As classes ficam numa biblioteca. Nenhuma delas conhece std::cout (R3).
+add_library(oficina STATIC
+    src/veiculo.cpp)
+
+target_include_directories(oficina PUBLIC include)
+
+# O portao incide sobre a biblioteca das classes.
+target_compile_options(oficina PRIVATE ${PORTAO_DE_AVISOS})
+
+# Proximo commit: add_executable(demo src/main.cpp) ligado na biblioteca.
