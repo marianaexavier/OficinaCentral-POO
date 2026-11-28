@@ -28,4 +28,4 @@ std::ostream& operator<<(std::ostream& os, const Veiculo& v) {
     return os << v.ficha();
 }
 
-}  // namespace oficina
+}
