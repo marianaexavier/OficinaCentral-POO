@@ -4,6 +4,7 @@
 
 #include "oficina/caminhao.hpp"
 #include "oficina/carro.hpp"
+#include "oficina/contrato.hpp"
 #include "oficina/moto.hpp"
 #include "oficina/patio.hpp"
 #include "oficina/revisavel.hpp"
