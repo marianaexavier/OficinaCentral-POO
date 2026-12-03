@@ -8,18 +8,13 @@ namespace {
 constexpr int kLimiteKmRevisao = 10000;
 }
 
-int Carro::vivos_ = 0;
-int Carro::criados_ = 0;
-
 Carro::Carro(std::string placa, int ano, int potencia, std::string combustivel)
     : Veiculo(std::move(placa), ano),
       motor_(potencia, std::move(combustivel)),
       kmDesdeRevisao_(0) {
-    ++vivos_;
-    ++criados_;
 }
 
-Carro::~Carro() { --vivos_; }
+Carro::~Carro() = default;
 
 std::string Carro::tipo() const { return "Carro"; }
 
@@ -49,9 +44,5 @@ Carro& Carro::operator+=(int km) {
 const Motor& Carro::motor() const { return motor_; }
 
 int Carro::kmDesdeRevisao() const { return kmDesdeRevisao_; }
-
-int Carro::vivos() { return vivos_; }
-
-int Carro::criados() { return criados_; }
 
 }  // namespace oficina

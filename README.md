@@ -1,6 +1,6 @@
 # Oficina Central
 
-Projeto da Unidade II de Programação Orientada a Objetos (UFPB, 2026.2).
+Projeto das Unidades II e III (v2.0) de Programação Orientada a Objetos (UFPB, 2026.2).
 
 ## O tema
 
@@ -41,6 +41,15 @@ make limpa      # apaga a pasta build/
 | `Patio` | Coleção dona dos veículos (R9) | Privada de `std::vector<std::unique_ptr<Veiculo>>` |
 | `Motor` | Motor de um carro | Nenhuma: é membro de `Carro` (composição) |
 
+## Unidade III (v2.0)
+
+| Arquivo | O que tem |
+|---------|-----------|
+| `include/oficina/historico.hpp` | `Historico<T>` (T1-T3): template de classe, `static_assert` e `if constexpr` |
+| `include/oficina/contador_crtp.hpp` | `contador_de_instancias<T>` (T4): CRTP, usado por `Carro`, `Moto` e `Caminhao` |
+| `include/oficina/erro.hpp`, `src/erro.cpp` | hierarquia de exceções, `optional`, `variant` e o par `interpretar_cadastro`/`exigir_cadastro` (E1-E4) |
+| `provas/quebras.sh` | refaz as três quebras de propósito numa cópia temporária e grava a saída do compilador |
+
 ## Saída de `make roda`
 
 ```
@@ -59,6 +68,28 @@ make limpa      # apaga a pasta build/
 === 3. os contadores ===
 dentro do escopo: carros=1 motos=1 caminhoes=1 vivos=3 criados=7
 depois do escopo: carros=0 motos=0 caminhoes=0 vivos=0 criados=7
+
+=== 4. os templates ===
+  custos      : 3 registro(s), soma 1187.00 | ultimo 700.00
+  ocorrencias : 2 registro(s), 26 caractere(s) no total | ultima oleo e filtro
+  sao o mesmo tipo? nao
+  CRTP: Carro vivos=2 criados=5 | Moto vivos=1 criados=3 | Caminhao vivos=0 criados=2
+
+=== 5. os erros ===
+ variant (E3): uma entrada boa, varias recusadas
+  ok       : Carro ABC-1234 (2020) | motor 150cv flex, 0 km desde a revisao | revisao R$ 375.00
+  recusado : linha vazia  <- ""
+  recusado : tipo de veiculo desconhecido  <- "bicicleta;ABC-1234;2020;150"
+  recusado : placa fora do formato AAA-9999  <- "moto;ab-12;2022;160"
+  recusado : ano fora de 1950..2026  <- "moto;MOT-0001;1900;160"
+  recusado : faltam campos no cadastro  <- "caminhao;CAM-7777;2015"
+ optional (E2): ausencia e resposta
+  ultimo de historico vazio: nullopt
+  ler_primeira_linha(arquivo ausente): nullopt
+ o par (E4): a MESMA entrada ruim, duas promessas
+  interpretar_cadastro -> responde: placa fora do formato AAA-9999
+  exigir_cadastro      -> lancou: cadastro invalido: placa fora do formato AAA-9999
+  exigir_primeira_linha-> lancou: nao foi possivel ler /nao/existe/cadastro.txt: No such file or directory
 vivos=0
 ```
 

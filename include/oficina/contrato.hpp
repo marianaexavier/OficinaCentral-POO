@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "oficina/caminhao.hpp"
+#include "oficina/contador_crtp.hpp"
 #include "oficina/carro.hpp"
 #include "oficina/moto.hpp"
 #include "oficina/patio.hpp"
@@ -75,3 +76,15 @@ static_assert(
     !std::is_convertible_v<oficina::Patio*,
                            std::vector<std::unique_ptr<oficina::Veiculo>>*>,
     "Patio nao pode converter para o vector: a heranca deve ser privada");
+
+// (i) T4: cada concreta herda do contador do PROPRIO tipo, e os contadores sao
+// tipos distintos (se fossem o mesmo, os tres contariam juntos).
+static_assert(std::is_base_of_v<oficina::contador_de_instancias<oficina::Carro>, oficina::Carro>,
+              "Carro deve herdar de contador_de_instancias<Carro>");
+static_assert(std::is_base_of_v<oficina::contador_de_instancias<oficina::Moto>, oficina::Moto>,
+              "Moto deve herdar de contador_de_instancias<Moto>");
+static_assert(std::is_base_of_v<oficina::contador_de_instancias<oficina::Caminhao>, oficina::Caminhao>,
+              "Caminhao deve herdar de contador_de_instancias<Caminhao>");
+static_assert(!std::is_same_v<oficina::contador_de_instancias<oficina::Carro>,
+                              oficina::contador_de_instancias<oficina::Moto>>,
+              "cada classe precisa do seu proprio contador");

@@ -1,0 +1,28 @@
+##### QUEBRA 1: Historico<Veiculo*> (T que as restricoes proibem)
+In file included from /tmp/tmp.qdaT4MPY0u/p/q1.cpp:1:
+/tmp/tmp.qdaT4MPY0u/p/include/oficina/historico.hpp: In instantiation of 'class oficina::Historico<oficina::Veiculo*>':
+/tmp/tmp.qdaT4MPY0u/p/q1.cpp:3:52:   required from here
+/tmp/tmp.qdaT4MPY0u/p/include/oficina/historico.hpp:25:25: error: static assertion failed: Historico<T> nao guarda ponteiros: na Oficina quem possui veiculos e o Patio (unique_ptr); um ponteiro cru no historico deixaria a posse ambigua
+   25 |     static_assert(!std::is_pointer_v<T>,
+      |                    ~~~~~^~~~~~~~~~~~~~~
+/tmp/tmp.qdaT4MPY0u/p/include/oficina/historico.hpp:25:25: note: '!(bool)std::is_pointer_v<oficina::Veiculo*>' evaluates to false
+
+##### QUEBRA 2: if constexpr -> if comum em historico.hpp (main instancia double e std::string)
+In file included from /tmp/tmp.qdaT4MPY0u/p/src/main.cpp:12:
+/tmp/tmp.qdaT4MPY0u/p/include/oficina/historico.hpp: In instantiation of 'std::string oficina::Historico<T>::resumo() const [with T = double; std::string = std::__cxx11::basic_string<char>]':
+/tmp/tmp.qdaT4MPY0u/p/src/main.cpp:103:57:   required from here
+/tmp/tmp.qdaT4MPY0u/p/include/oficina/historico.hpp:60:29: error: request for member 'size' in 'e', which is of non-class type 'const double'
+   60 |                 letras += e.size();  // nao compila para double
+      |                           ~~^~~~
+/tmp/tmp.qdaT4MPY0u/p/include/oficina/historico.hpp: In instantiation of 'std::string oficina::Historico<T>::resumo() const [with T = std::__cxx11::basic_string<char>; std::string = std::__cxx11::basic_string<char>]':
+/tmp/tmp.qdaT4MPY0u/p/src/main.cpp:105:62:   required from here
+/tmp/tmp.qdaT4MPY0u/p/include/oficina/historico.hpp:54:25: error: invalid 'static_cast' from type 'const std::__cxx11::basic_string<char>' to type 'double'
+   54 |                 soma += static_cast<double>(e);  // nao compila para std::string
+      |                         ^~~~~~~~~~~~~~~~~~~~~~
+
+##### QUEBRA 3: valor novo em enum class recusa, sem tratar no switch de descrever()
+/tmp/tmp.qdaT4MPY0u/p/src/erro.cpp: In function 'std::string_view oficina::descrever(recusa)':
+/tmp/tmp.qdaT4MPY0u/p/src/erro.cpp:15:12: error: enumeration value 'placa_duplicada' not handled in switch [-Werror=switch]
+   15 |     switch (r) {
+      |            ^
+cc1plus: all warnings being treated as errors

@@ -4,16 +4,11 @@
 
 namespace oficina {
 
-int Moto::vivos_ = 0;
-int Moto::criados_ = 0;
-
 Moto::Moto(std::string placa, int ano, int cilindradas)
     : Veiculo(std::move(placa), ano), cilindradas_(cilindradas) {
-    ++vivos_;
-    ++criados_;
 }
 
-Moto::~Moto() { --vivos_; }
+Moto::~Moto() = default;
 
 std::string Moto::tipo() const { return "Moto"; }
 
@@ -26,9 +21,5 @@ double Moto::custoRevisao() const {
 }
 
 int Moto::cilindradas() const { return cilindradas_; }
-
-int Moto::vivos() { return vivos_; }
-
-int Moto::criados() { return criados_; }
 
 }  // namespace oficina

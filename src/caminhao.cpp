@@ -4,16 +4,11 @@
 
 namespace oficina {
 
-int Caminhao::vivos_ = 0;
-int Caminhao::criados_ = 0;
-
 Caminhao::Caminhao(std::string placa, int ano, int capacidadeKg)
     : Veiculo(std::move(placa), ano), capacidadeKg_(capacidadeKg) {
-    ++vivos_;
-    ++criados_;
 }
 
-Caminhao::~Caminhao() { --vivos_; }
+Caminhao::~Caminhao() = default;
 
 std::string Caminhao::tipo() const { return "Caminhao"; }
 
@@ -26,9 +21,5 @@ double Caminhao::custoRevisao() const {
 }
 
 int Caminhao::capacidadeKg() const { return capacidadeKg_; }
-
-int Caminhao::vivos() { return vivos_; }
-
-int Caminhao::criados() { return criados_; }
 
 }  // namespace oficina

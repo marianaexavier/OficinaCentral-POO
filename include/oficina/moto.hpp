@@ -2,11 +2,12 @@
 
 #include <string>
 
+#include "oficina/contador_crtp.hpp"
 #include "oficina/veiculo.hpp"
 
 namespace oficina {
 
-class Moto final : public Veiculo {
+class Moto final : public Veiculo, public contador_de_instancias<Moto> {
 public:
     Moto(std::string placa, int ano, int cilindradas);
     ~Moto() override;
@@ -17,14 +18,8 @@ public:
 
     int cilindradas() const;
 
-    static int vivos();
-    static int criados();
-
 private:
     int cilindradas_;
-
-    static int vivos_;
-    static int criados_;
 };
 
-}  // namespace oficina
+}
